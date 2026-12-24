@@ -1789,12 +1789,22 @@
             Phone: data.phone,
             Email: data.email || '(not provided)',
             Source: data.source
-          })
+          }),
+          keepalive: true
         });
       } catch (err2) {}
 
       document.getElementById('modalContent').style.display = 'none';
       document.getElementById('modalSuccess').style.display = 'block';
+
+      // Send them on to the thank-you page: video + calendar, prefilled with their details
+      const next = new URLSearchParams({
+        first_name: data.firstName,
+        last_name: data.lastName,
+        email: data.email,
+        phone: data.phone
+      });
+      window.location.href = '/free-website-thank-you?' + next.toString();
     });
   </script>
 <!-- Meta Pixel Code -->
