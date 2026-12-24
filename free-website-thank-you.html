@@ -151,6 +151,130 @@
       display: block;
     }
 
+    .calendar-box iframe[hidden] { display: none; }
+
+    /* ── CUSTOM BOOKING ── */
+    .booker { padding: 26px 24px 28px; }
+    .booker[hidden] { display: none; }
+
+    .bk-loading { text-align: center; padding: 60px 0; font-size: 14px; color: rgba(28,28,28,0.6); }
+
+    .bk-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(28,28,28,0.6);
+      margin-bottom: 12px;
+    }
+
+    .bk-days {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 24px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bk-day {
+      flex: 0 0 auto;
+      min-width: 78px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .bk-day:hover { border-color: var(--red); }
+    .bk-day .dow { display: block; font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(28,28,28,0.6); }
+    .bk-day .num { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1.05; }
+    .bk-day .mon { display: block; font-size: 11px; color: rgba(28,28,28,0.6); }
+    .bk-day.on { background: var(--red); border-color: var(--red); color: #fff; }
+    .bk-day.on .dow, .bk-day.on .mon { color: rgba(255,255,255,0.85); }
+
+    .bk-times {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .bk-time {
+      background: #fff;
+      border: 1px solid rgba(28,28,28,0.2);
+      border-radius: 4px;
+      padding: 12px 6px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .bk-time:hover { border-color: var(--red); color: var(--red); }
+    .bk-time.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .bk-tz { font-size: 12px; color: rgba(28,28,28,0.55); margin-bottom: 4px; }
+
+    .bk-confirm { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 22px; }
+    .bk-confirm[hidden] { display: none; }
+
+    .bk-picked { font-size: 16px; margin-bottom: 16px; }
+    .bk-picked strong { font-weight: 600; }
+
+    .bk-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .bk-fields input {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid rgba(28,28,28,0.12);
+      border-radius: 4px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+    }
+    .bk-fields input:focus { border-color: var(--red); }
+
+    .bk-error { color: var(--red); font-size: 14px; margin-bottom: 12px; display: none; }
+
+    .bk-submit {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 16px 20px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .bk-submit:hover { background: var(--red-dark); }
+    .bk-submit:disabled { opacity: 0.6; cursor: default; }
+
+    .bk-done { text-align: center; padding: 34px 0 26px; }
+    .bk-done h3 { font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: 0.02em; line-height: 1; margin-bottom: 12px; }
+    .bk-done h3 em { font-style: normal; color: var(--red); }
+    .bk-done p { font-size: 16px; line-height: 1.6; color: rgba(28,28,28,0.75); }
+    .bk-done p strong { color: var(--ink); font-weight: 600; }
+
+    @media (max-width: 600px) {
+      .booker { padding: 20px 14px 22px; }
+      .bk-fields { grid-template-columns: 1fr; }
+      .bk-times { grid-template-columns: repeat(3, 1fr); }
+      .bk-time { font-size: 14px; padding: 12px 2px; }
+    }
+
     .fallback {
       text-align: center;
       font-size: 14px;
@@ -215,7 +339,32 @@
         <p>A short call with Channing to go over your business and kick off the build. No pressure, no contracts.</p>
       </div>
       <div class="calendar-box">
-        <iframe id="book-frame" title="Pick a time for your call with Channing"></iframe>
+        <div class="booker" id="booker">
+          <p class="bk-loading" id="bkLoading">Loading open times&hellip;</p>
+          <div id="bkPicker" hidden>
+            <p class="bk-label">1. Pick a day</p>
+            <div class="bk-days" id="bkDays"></div>
+            <p class="bk-label">2. Pick a time</p>
+            <div class="bk-times" id="bkTimes"></div>
+            <p class="bk-tz" id="bkTz"></p>
+            <form class="bk-confirm" id="bkConfirm" hidden novalidate>
+              <p class="bk-picked" id="bkPicked"></p>
+              <div class="bk-fields">
+                <input type="text" id="bkFirst" placeholder="First Name" autocomplete="given-name" required />
+                <input type="text" id="bkLast" placeholder="Last Name" autocomplete="family-name" />
+                <input type="email" id="bkEmail" placeholder="Email Address" autocomplete="email" required />
+                <input type="tel" id="bkPhone" placeholder="Phone Number" autocomplete="tel" required />
+              </div>
+              <p class="bk-error" id="bkError"></p>
+              <button type="submit" class="bk-submit" id="bkSubmit">Confirm My Call &rarr;</button>
+            </form>
+          </div>
+          <div class="bk-done" id="bkDone" hidden>
+            <h3>You're <em>Booked.</em></h3>
+            <p id="bkDoneText"></p>
+          </div>
+        </div>
+        <iframe id="book-frame" title="Pick a time for your call with Channing" hidden></iframe>
       </div>
       <p class="fallback">Can't find a time that works? No problem — we'll reach out to you shortly.</p>
     </section>
@@ -238,20 +387,141 @@
         document.getElementById('eyebrow').textContent = "You're in, " + firstName;
       }
 
-      // GoHighLevel "Ai Smart Website Demo" calendar, prefilled with what we already know
-      var CAL_URL = 'https://api.leadconnectorhq.com/widget/booking/ENuL6sDG8M0JJfkrAiyv';
-      var q = new URLSearchParams();
-      ['first_name', 'last_name', 'email', 'phone'].forEach(function (k) {
-        var v = p.get(k) || '';
-        if (k === 'phone') v = v.replace(/\D/g, '');
-        if (v) q.set(k, v);
-      });
-      document.getElementById('book-frame').src = CAL_URL + (q.toString() ? '?' + q.toString() : '');
+      var details = {};
+      ['first_name', 'last_name', 'email', 'phone'].forEach(function (k) { details[k] = (p.get(k) || '').trim(); });
 
-      // GoHighLevel's embed helper sizes the calendar to its content
-      var h = document.createElement('script');
-      h.src = 'https://link.msgsndr.com/js/form_embed.js';
-      document.body.appendChild(h);
+      var $ = function (id) { return document.getElementById(id); };
+      var tz = 'America/Chicago';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+
+      // If our own booking can't load, fall back to the standard GoHighLevel calendar
+      function showEmbed() {
+        var q = new URLSearchParams();
+        Object.keys(details).forEach(function (k) {
+          var v = k === 'phone' ? details[k].replace(/\D/g, '') : details[k];
+          if (v) q.set(k, v);
+        });
+        var frame = $('book-frame');
+        frame.src = 'https://api.leadconnectorhq.com/widget/booking/ENuL6sDG8M0JJfkrAiyv' + (q.toString() ? '?' + q.toString() : '');
+        frame.hidden = false;
+        $('booker').hidden = true;
+        var h = document.createElement('script');
+        h.src = 'https://link.msgsndr.com/js/form_embed.js';
+        document.body.appendChild(h);
+      }
+
+      var days = [], picked = null;
+      var fmt = function (iso, o) { return new Date(iso).toLocaleString('en-US', Object.assign({ timeZone: tz }, o)); };
+      var longWhen = function (iso) {
+        return fmt(iso, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + fmt(iso, { hour: 'numeric', minute: '2-digit' });
+      };
+
+      function renderDays(active) {
+        var box = $('bkDays'); box.innerHTML = '';
+        days.forEach(function (d, i) {
+          var first = d.slots[0];
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'bk-day' + (i === active ? ' on' : '');
+          b.innerHTML = '<span class="dow"></span><span class="num"></span><span class="mon"></span>';
+          b.children[0].textContent = fmt(first, { weekday: 'short' });
+          b.children[1].textContent = fmt(first, { day: 'numeric' });
+          b.children[2].textContent = fmt(first, { month: 'short' });
+          b.onclick = function () { picked = null; $('bkConfirm').hidden = true; renderDays(i); };
+          box.appendChild(b);
+        });
+        renderTimes(days[active]);
+      }
+
+      function renderTimes(day) {
+        var box = $('bkTimes'); box.innerHTML = '';
+        day.slots.forEach(function (iso) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'bk-time' + (iso === picked ? ' on' : '');
+          b.textContent = fmt(iso, { hour: 'numeric', minute: '2-digit' });
+          b.onclick = function () {
+            picked = iso;
+            renderTimes(day);
+            $('bkPicked').innerHTML = 'Your call: <strong></strong>';
+            $('bkPicked').firstElementChild.textContent = longWhen(iso);
+            $('bkError').style.display = 'none';
+            $('bkConfirm').hidden = false;
+            $('bkConfirm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          };
+          box.appendChild(b);
+        });
+      }
+
+      function load(keepMessage) {
+        return fetch('/api/booking?tz=' + encodeURIComponent(tz))
+          .then(function (r) { if (!r.ok) throw new Error('unavailable'); return r.json(); })
+          .then(function (data) {
+            days = (data.days || []).filter(function (d) { return d.slots && d.slots.length; });
+            if (!days.length) throw new Error('no times');
+            tz = data.tz || tz;
+            $('bkTz').textContent = 'Times shown in your time zone (' + tz.replace(/_/g, ' ') + ').';
+            $('bkLoading').hidden = true;
+            $('bkPicker').hidden = false;
+            picked = null;
+            if (!keepMessage) $('bkConfirm').hidden = true;
+            renderDays(0);
+          });
+      }
+
+      $('bkFirst').value = details.first_name;
+      $('bkLast').value = details.last_name;
+      $('bkEmail').value = details.email;
+      $('bkPhone').value = details.phone;
+
+      $('bkConfirm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = $('bkError');
+        var fail = function (msg) { err.textContent = msg; err.style.display = 'block'; };
+        var body = {
+          firstName: $('bkFirst').value.trim(),
+          lastName: $('bkLast').value.trim(),
+          email: $('bkEmail').value.trim(),
+          phone: $('bkPhone').value.trim(),
+          startTime: picked,
+          tz: tz
+        };
+        if (!picked) return fail('Please pick a time first.');
+        if (!body.firstName) return fail('Please enter your first name.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return fail('Please enter a valid email address.');
+        if (body.phone.replace(/\D/g, '').length < 10) return fail('Please enter a valid 10-digit phone number.');
+        err.style.display = 'none';
+
+        var btn = $('bkSubmit');
+        btn.disabled = true; btn.textContent = 'Booking...';
+        var reset = function () { btn.disabled = false; btn.innerHTML = 'Confirm My Call &rarr;'; };
+
+        fetch('/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (res) {
+            if (res.status === 200 && res.data.ok) {
+              $('bkPicker').hidden = true;
+              $('bkDoneText').innerHTML = 'Your call with Channing is set for <strong></strong>. A confirmation is on its way to your email.';
+              $('bkDoneText').firstElementChild.textContent = longWhen(picked);
+              $('bkDone').hidden = false;
+              $('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+            reset();
+            if (res.status === 409) {
+              // Someone else took it, or the calendar changed: refresh the open times
+              return load(true).then(function () {
+                $('bkConfirm').hidden = false;
+                $('bkPicked').textContent = '';
+                fail('That time was just taken. Please pick another one.');
+              });
+            }
+            fail('Something went wrong booking that time. Please try again.');
+          })
+          .catch(function () { reset(); fail('Something went wrong booking that time. Please try again.'); });
+      });
+
+      load().catch(showEmbed);
     })();
   </script>
 
