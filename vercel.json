@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/home-preview",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/onboarding-starter",
       "destination": "/onboarding",
       "permanent": true

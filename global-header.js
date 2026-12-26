@@ -1,44 +1,46 @@
 (function() {
   var path = window.location.pathname.replace(/\/$/, '');
 
-  function isActive(href) {
-    if (href === 'pricing.html' && (path === '/pricing' || path === '/pricing.html')) return true;
-    if (href === 'contact.html' && (path === '/contact' || path === '/contact.html')) return true;
-    if (href === 'multiplyos.html' && (path === '/multiplyos' || path === '/multiplyos.html')) return true;
-    if (href === 'our-work.html' && (path === '/our-work' || path === '/our-work.html')) return true;
-    if (href === 'blog.html' && (path === '/blog' || path === '/blog.html')) return true;
-    return false;
-  }
+  var groups = [
+    ['Services', [
+      ['/web-design/lake-charles.html', 'Websites'],
+      ['/seo/lake-charles.html', 'Local SEO'],
+      ['/reputation/lake-charles.html', 'Google Reviews'],
+      ['/index.html#services', 'Paid Advertising']
+    ]],
+    ['Industries', [
+      ['/free-website-offer.html', 'Contractors &amp; Home Services'],
+      ['/index.html#industries', 'Professional Services'],
+      ['/index.html#industries', 'Other Local Businesses']
+    ]],
+    ['Company', [
+      ['/our-work.html', 'Our Work'],
+      ['/pricing.html', 'Pricing'],
+      ['/multiplyos.html', 'MultiplyOS'],
+      ['/blog.html', 'Blog'],
+      ['/contact.html', 'Contact']
+    ]]
+  ];
 
-  function cls(href) {
-    return isActive(href) ? ' class="active"' : '';
-  }
+  var desktop = '', mobile = '';
+  groups.forEach(function (g) {
+    desktop += '<li class="nav-dropdown"><a href="#" onclick="return false">' + g[0] + '</a><div class="nav-dropdown-menu">';
+    mobile += '<span class="mobile-nav-label">' + g[0] + '</span>';
+    g[1].forEach(function (l) {
+      desktop += '<a href="' + l[0] + '">' + l[1] + '</a>';
+      mobile += '<a href="' + l[0] + '" onclick="toggleMobileNav()">' + l[1] + '</a>';
+    });
+    desktop += '</div></li>';
+  });
 
   var html = '<header class="site-header">' +
     '<a href="/index.html" class="header-logo">MULTI<span class="x">\u00d7</span>PLY</a>' +
-    '<nav><ul class="header-nav">' +
-      '<li class="nav-dropdown"><a href="#">Services</a><div class="nav-dropdown-menu"><a href="/web-design/lake-charles.html">Web Design</a><a href="/seo/lake-charles.html">Local SEO</a><a href="/reputation/lake-charles.html">Reputation Management</a></div></li>' +
-      '<li><a href="/multiplyos.html"' + cls('multiplyos.html') + '>MultiplyOS</a></li>' +
-      '<li><a href="/our-work.html"' + cls('our-work.html') + '>Our Work</a></li>' +
-      '<li><a href="/pricing.html"' + cls('pricing.html') + '>Pricing</a></li>' +
-      '<li><a href="/index.html#how-it-works">Process</a></li>' +
-      '<li><a href="/blog.html"' + cls('blog.html') + '>Blog</a></li>' +
-      '<li><a href="/contact.html"' + cls('contact.html') + '>Contact</a></li>' +
-    '</ul></nav>' +
-    '<a href="/book.html" class="header-cta">Multiply My Business</a>' +
+    '<nav><ul class="header-nav">' + desktop + '</ul></nav>' +
+    '<a href="/book.html" class="header-cta">Multiply My Customers</a>' +
     '<button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>' +
   '</header>' +
-  '<nav class="mobile-nav" id="mobileNav">' +
-    '<a href="/web-design/lake-charles.html" onclick="toggleMobileNav()">Web Design</a>' +
-    '<a href="/seo/lake-charles.html" onclick="toggleMobileNav()">Local SEO</a>' +
-    '<a href="/reputation/lake-charles.html" onclick="toggleMobileNav()">Reputation Management</a>' +
-    '<a href="/multiplyos.html" onclick="toggleMobileNav()">MultiplyOS</a>' +
-    '<a href="/our-work.html" onclick="toggleMobileNav()">Our Work</a>' +
-    '<a href="/pricing.html" onclick="toggleMobileNav()">Pricing</a>' +
-    '<a href="/index.html#how-it-works" onclick="toggleMobileNav()">Process</a>' +
-    '<a href="/blog.html" onclick="toggleMobileNav()">Blog</a>' +
-    '<a href="/contact.html" onclick="toggleMobileNav()">Contact</a>' +
-    '<a href="/book.html" class="mobile-cta">Multiply My Business</a>' +
+  '<nav class="mobile-nav" id="mobileNav">' + mobile +
+    '<a href="/book.html" class="mobile-cta">Multiply My Customers</a>' +
   '</nav>';
 
   var el = document.getElementById('global-header');

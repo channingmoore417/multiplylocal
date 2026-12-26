@@ -55,14 +55,6 @@
   .footer-bottom{flex-direction:column;align-items:flex-start}
 }
 
-/* Seven nav items need tighter spacing on small laptops and tablets */
-@media(min-width:769px) and (max-width:940px){
-  .site-header .header-nav,.site-header .header-cta{display:none}
-  .site-header .hamburger{display:flex}
-}
-@media(min-width:941px) and (max-width:1180px){
-  .site-header .header-nav{gap:20px}
-  .site-header .header-nav a{white-space:nowrap}
-  .site-header .header-nav a{letter-spacing:0.2em}
-  .site-header .header-cta{padding:10px 16px}
-}
+/* Mobile menu group labels, and a hamburger on tablets so the header never crowds */
+.mobile-nav-label{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:#c23b2e;margin-top:6px}
+.mobile-nav.open{max-height:calc(100vh - 68px);overflow-y:auto}
