@@ -5,6 +5,7 @@
     if (href === 'pricing.html' && (path === '/pricing' || path === '/pricing.html')) return true;
     if (href === 'contact.html' && (path === '/contact' || path === '/contact.html')) return true;
     if (href === 'multiplyos.html' && (path === '/multiplyos' || path === '/multiplyos.html')) return true;
+    if (href === 'our-work.html' && (path === '/our-work' || path === '/our-work.html')) return true;
     if (href === 'blog.html' && (path === '/blog' || path === '/blog.html')) return true;
     return false;
   }
@@ -18,6 +19,7 @@
     '<nav><ul class="header-nav">' +
       '<li class="nav-dropdown"><a href="#">Services</a><div class="nav-dropdown-menu"><a href="/web-design/lake-charles.html">Web Design</a><a href="/seo/lake-charles.html">Local SEO</a><a href="/reputation/lake-charles.html">Reputation Management</a></div></li>' +
       '<li><a href="/multiplyos.html"' + cls('multiplyos.html') + '>MultiplyOS</a></li>' +
+      '<li><a href="/our-work.html"' + cls('our-work.html') + '>Our Work</a></li>' +
       '<li><a href="/pricing.html"' + cls('pricing.html') + '>Pricing</a></li>' +
       '<li><a href="/index.html#how-it-works">Process</a></li>' +
       '<li><a href="/blog.html"' + cls('blog.html') + '>Blog</a></li>' +
@@ -31,6 +33,7 @@
     '<a href="/seo/lake-charles.html" onclick="toggleMobileNav()">Local SEO</a>' +
     '<a href="/reputation/lake-charles.html" onclick="toggleMobileNav()">Reputation Management</a>' +
     '<a href="/multiplyos.html" onclick="toggleMobileNav()">MultiplyOS</a>' +
+    '<a href="/our-work.html" onclick="toggleMobileNav()">Our Work</a>' +
     '<a href="/pricing.html" onclick="toggleMobileNav()">Pricing</a>' +
     '<a href="/index.html#how-it-works" onclick="toggleMobileNav()">Process</a>' +
     '<a href="/blog.html" onclick="toggleMobileNav()">Blog</a>' +

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<title>Our Work — Websites We've Built | MULTI×PLY</title>
+<meta name="description" content="See real websites Multiply Local has built for local businesses — HVAC, plumbing, junk removal, tree service, attorneys, lenders, churches and more. Scroll every page, top to bottom.">
+<link rel="canonical" href="https://www.multiplylocal.com/our-work">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Our Work — Websites We've Built | Multiply Local">
+<meta property="og:description" content="Real websites we've built for local businesses. Scroll every page, top to bottom.">
+<meta property="og:url" content="https://www.multiplylocal.com/our-work">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://assets.cdn.filesafe.space">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/global-nav.css" />
+<style>
+  :root { --black:#1c1c1c;--black-light:#232323;--black-card:#272727;--black-mid:#2e2e2e;--red:#c23b2e;--red-dark:#9e2f25;--red-bright:#d44638;--cream:#f5f0e8;--white:#faf7f2;--gray:#777;--gray-muted:#444;--gray-light:#999; }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--cream);overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+
+  /* PAGE HERO */
+  .page-hero{padding:148px 48px 64px;position:relative;overflow:hidden}
+  .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 60%,rgba(194,59,46,0.07) 0%,transparent 55%)}
+  .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+  .page-eyebrow{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.4em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+  .page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,8vw,112px);line-height:0.92;letter-spacing:0.03em;color:var(--cream);margin-bottom:24px;font-weight:400}
+  .page-title .accent{color:var(--red)}
+  .page-subtitle{font-size:18px;color:var(--gray-light);line-height:1.6;max-width:600px}
+
+  /* FILTERS */
+  .work-section{padding:0 48px 120px}
+  .work-inner{max-width:1200px;margin:0 auto}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;padding:24px 0 36px;border-top:1px solid rgba(255,255,255,0.06)}
+  .filter{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-light);background:none;border:1px solid rgba(245,240,232,0.14);border-radius:3px;padding:11px 18px;cursor:pointer;transition:color 0.2s,border-color 0.2s,background 0.2s}
+  .filter:hover{color:var(--cream);border-color:rgba(245,240,232,0.4)}
+  .filter[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--cream)}
+  .filter .n{opacity:0.6;margin-left:6px}
+  .filter:focus-visible,.work-shot:focus-visible,.lb-close:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+  /* GRID */
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .work-card{background:var(--black-card);border:1px solid rgba(255,255,255,0.07);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:border-color 0.2s,transform 0.2s}
+  .work-card:hover{border-color:rgba(194,59,46,0.4);transform:translateY(-4px)}
+  .work-card[hidden]{display:none}
+
+  /* The window the full page scrolls behind */
+  .work-shot{display:block;width:100%;height:300px;overflow:hidden;position:relative;border:none;padding:0;background:var(--black-mid);cursor:zoom-in;font:inherit;color:inherit}
+  .work-shot img{width:100%;display:block;transform:translateY(0);transition:transform 12s cubic-bezier(0.25,0.46,0.45,0.94)}
+  .work-card:hover .work-shot img,
+  .work-shot:focus-visible img,
+  .work-card.playing .work-shot img{transform:translateY(calc(-100% + 300px))}
+  .work-shot::after{content:'';position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(to top,var(--black-card),transparent);pointer-events:none;transition:opacity 0.3s}
+  .work-card:hover .work-shot::after,.work-card.playing .work-shot::after{opacity:0}
+  .work-hint{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:center;gap:5px;background:rgba(28,28,28,0.88);border:1px solid rgba(245,240,232,0.15);border-radius:20px;padding:5px 11px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,240,232,0.75);transition:opacity 0.2s}
+  .work-card:hover .work-hint{opacity:0}
+  .hint-touch{display:none}
+  @media (hover:none){.hint-hover{display:none}.hint-touch{display:inline}}
+
+  .work-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .work-ind{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+  .work-name{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:30px;letter-spacing:0.04em;line-height:1;color:var(--cream);margin-bottom:12px}
+  .work-desc{font-size:15px;line-height:1.6;color:var(--gray-light);margin-bottom:18px}
+  .work-loc{margin-top:auto;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray)}
+
+  /* WHAT EVERY BUILD GETS */
+  .std-section{padding:96px 48px;background:var(--black-light);border-top:1px solid rgba(255,255,255,0.05)}
+  .std-inner{max-width:1200px;margin:0 auto}
+  .std-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(36px,4.5vw,60px);letter-spacing:0.04em;line-height:0.95;color:var(--cream);margin-bottom:48px}
+  .std-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+  .std-item{border-top:2px solid var(--red);padding-top:20px}
+  .std-item h3{font-family:'Oswald',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream);margin-bottom:10px}
+  .std-item p{font-size:15px;line-height:1.65;color:var(--gray-light)}
+
+  /* CTA BAND */
+  .cta-band{padding:0 48px;background:var(--black);position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,0.05)}
+  .cta-band::before{content:'';position:absolute;top:0;left:0;bottom:0;width:52%;background:var(--red-dark);clip-path:polygon(0 0,100% 0,88% 100%,0 100%);z-index:0}
+  .cta-band::after{content:'×';position:absolute;left:2%;top:50%;transform:translateY(-52%);font-family:'Bebas Neue',sans-serif;font-size:520px;color:rgba(0,0,0,0.12);line-height:1;pointer-events:none;z-index:0}
+  .cta-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;min-height:380px;padding:90px 0}
+  .cta-left h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,88px);letter-spacing:0.03em;color:var(--cream);line-height:0.92}
+  .cta-right p{font-size:18px;color:var(--gray-light);line-height:1.7;margin-bottom:36px;max-width:440px}
+  .btn-cream{display:inline-block;font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:0.22em;text-transform:uppercase;background:var(--cream);color:var(--black);padding:24px 56px;border-radius:3px;transition:background 0.2s,transform 0.15s}
+  .btn-cream:hover{background:#fff;transform:translateY(-2px)}
+  .cta-sub{margin-top:14px;font-size:13px;color:var(--gray);display:flex;align-items:center;gap:8px}
+  .cta-sub::before{content:'';display:block;width:16px;height:1px;background:var(--gray);flex-shrink:0}
+
+  /* LIGHTBOX — the whole page, scrollable */
+  .lb{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;background:rgba(12,12,12,0.94);backdrop-filter:blur(6px)}
+  .lb.open{display:flex}
+  .lb-bar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .lb-name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.05em;line-height:1;color:var(--cream)}
+  .lb-meta{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gray-light);margin-top:5px}
+  .lb-close{flex-shrink:0;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream);background:none;border:1px solid rgba(245,240,232,0.25);border-radius:3px;padding:11px 18px;cursor:pointer}
+  .lb-close:hover{border-color:var(--cream)}
+  .lb-scroll{flex:1;overflow-y:auto;padding:24px;-webkit-overflow-scrolling:touch}
+  .lb-scroll img{display:block;width:100%;max-width:1100px;margin:0 auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  .page-hero-inner>*{animation:fadeUp 0.6s ease both}
+  .page-hero-inner>*:nth-child(2){animation-delay:0.08s}
+  .page-hero-inner>*:nth-child(3){animation-delay:0.16s}
+
+  @media(max-width:1024px){
+    .page-hero{padding:128px 32px 56px}
+    .work-section{padding:0 32px 96px}
+    .work-grid{grid-template-columns:repeat(2,1fr)}
+    .std-section{padding:80px 32px}
+    .std-grid{grid-template-columns:repeat(2,1fr)}
+    .cta-band{padding:0 32px}
+    .cta-inner{gap:48px}
+  }
+  @media(max-width:768px){
+    .page-hero{padding:112px 20px 44px}
+    .page-subtitle{font-size:16px}
+    .work-section{padding:0 20px 72px}
+    .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:20px 20px 28px;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .filter{white-space:nowrap;flex-shrink:0}
+    .work-grid{grid-template-columns:1fr;gap:20px}
+    .work-shot{height:260px}
+    .work-card:hover .work-shot img,.work-card.playing .work-shot img{transform:translateY(calc(-100% + 260px))}
+    .work-card:hover{transform:none}
+    .std-section{padding:64px 20px}
+    .std-grid{grid-template-columns:1fr;gap:28px}
+    .std-title{margin-bottom:36px}
+    .cta-band{padding:0 20px}
+    .cta-band::before{width:100%;clip-path:none;opacity:0.35}
+    .cta-band::after{display:none}
+    .cta-inner{grid-template-columns:1fr;gap:28px;min-height:0;padding:64px 0}
+    .btn-cream{display:block;text-align:center;padding:22px 24px}
+    .lb-bar{padding:12px 16px}
+    .lb-scroll{padding:12px}
+    .lb-name{font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .work-shot img{transition:none}
+    .work-card:hover .work-shot img,.work-shot:focus-visible img{transform:none}
+    .work-card,.btn-cream{transition:none}
+    .page-hero-inner>*{animation:none}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Our Work — Websites We've Built","url":"https://www.multiplylocal.com/our-work","description":"Websites Multiply Local has built for local businesses.","publisher":{"@type":"Organization","name":"Multiply Local","url":"https://www.multiplylocal.com"}}
+</script>
+</head>
+<body>
+
+<div id="global-header"></div>
+
+<main>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">Our Work</div>
+    <h1 class="page-title">Real Sites.<br><span class="accent">Real Local Businesses.</span></h1>
+    <p class="page-subtitle">Every site here was built custom, from scratch, for a business like yours. <span class="hint-hover">Hover any site to scroll the page, or click it to see the whole thing.</span><span class="hint-touch">Tap any site to see the whole page.</span></p>
+  </div>
+</section>
+
+<section class="work-section">
+  <div class="work-inner">
+    <div class="filters" role="group" aria-label="Filter sites by industry">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All Sites<span class="n">10</span></button>
+      <button type="button" class="filter" data-filter="home" aria-pressed="false">Home Services<span class="n">6</span></button>
+      <button type="button" class="filter" data-filter="pro" aria-pressed="false">Professional Services<span class="n">3</span></button>
+      <button type="button" class="filter" data-filter="church" aria-pressed="false">Churches<span class="n">1</span></button>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+
+      <article class="work-card" data-cat="home">
+        <button type="button" class="work-shot" data-name="The AC Guys" data-meta="HVAC · Lake Charles, LA" aria-label="View the full The AC Guys website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/69d86ade019dc508d3e238ce.webp" alt="Full-page screenshot of the The AC Guys website" loading="eager" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">HVAC</div>
+          <h2 class="work-name">The AC Guys</h2>
+          <p class="work-desc">Estimate form and click-to-call above the fold, so a homeowner with a dead AC can reach them in seconds.</p>
+          <div class="work-loc">Lake Charles, LA</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="home">
+        <button type="button" class="work-shot" data-name="America's Best Plumbing" data-meta="Plumbing · Lake Charles, LA" aria-label="View the full America's Best Plumbing website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/69d86aded7871cddf7ee52fb.webp" alt="Full-page screenshot of the America's Best Plumbing website" loading="eager" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Plumbing</div>
+          <h2 class="work-name">America's Best Plumbing</h2>
+          <p class="work-desc">Built around the phone number and a fast request form, with 24/7 emergency service front and center.</p>
+          <div class="work-loc">Lake Charles, LA</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="home">
+        <button type="button" class="work-shot" data-name="Junk Dog Removal" data-meta="Junk Removal &amp; Demolition · Lake Charles, LA" aria-label="View the full Junk Dog Removal website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/69d86aded7871cddf7ee52fa.webp" alt="Full-page screenshot of the Junk Dog Removal website" loading="eager" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Junk Removal &amp; Demolition</div>
+          <h2 class="work-name">Junk Dog Removal</h2>
+          <p class="work-desc">A bold brand-first build with online booking and every popular service one tap from the hero.</p>
+          <div class="work-loc">Lake Charles, LA</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="home">
+        <button type="button" class="work-shot" data-name="Karam Tree Service" data-meta="Tree Service · Lake Charles, LA" aria-label="View the full Karam Tree Service website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/6aa9d060a19db9abccbc96b1.png" alt="Full-page screenshot of the Karam Tree Service website" loading="lazy" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Tree Service</div>
+          <h2 class="work-name">Karam Tree Service</h2>
+          <p class="work-desc">Puts the family and crew behind the business up front, with call and quote buttons right under them.</p>
+          <div class="work-loc">Lake Charles, LA</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="home">
+        <button type="button" class="work-shot" data-name="G&amp;G Home &amp; Lawn" data-meta="Lawn &amp; Home Improvement · Southwest Louisiana" aria-label="View the full G&amp;G Home &amp; Lawn website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/69d86ade93f130b2001ac23d.webp" alt="Full-page screenshot of the G&amp;G Home &amp; Lawn website" loading="lazy" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Lawn &amp; Home Improvement</div>
+          <h2 class="work-name">G&amp;G Home &amp; Lawn</h2>
+          <p class="work-desc">Landscaping, fencing and lawn care on one site, with an estimate form that never leaves the first screen.</p>
+          <div class="work-loc">Southwest Louisiana</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="home">
+        <button type="button" class="work-shot" data-name="Executive Touch Cleaning Solutions" data-meta="Commercial Cleaning · Lake Charles, LA" aria-label="View the full Executive Touch Cleaning Solutions website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/6aa9d0adc73b042e1417f946.png" alt="Full-page screenshot of the Executive Touch Cleaning Solutions website" loading="lazy" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Commercial Cleaning</div>
+          <h2 class="work-name">Executive Touch Cleaning Solutions</h2>
+          <p class="work-desc">A clean, corporate look for a commercial cleaner, with service and service-area pages built to rank.</p>
+          <div class="work-loc">Lake Charles, LA</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="pro">
+        <button type="button" class="work-shot" data-name="Devein Fontenot Law" data-meta="Attorney · Lake Charles, LA" aria-label="View the full Devein Fontenot Law website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/69d86ade019dc508d3e238cf.webp" alt="Full-page screenshot of the Devein Fontenot Law website" loading="lazy" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Attorney</div>
+          <h2 class="work-name">Devein Fontenot Law</h2>
+          <p class="work-desc">A calm, trustworthy site for a family and criminal defense firm, with a clear path to call or request help.</p>
+          <div class="work-loc">Lake Charles, LA</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="pro">
+        <button type="button" class="work-shot" data-name="Rise Lending" data-meta="Mortgage · Mortgage Lender" aria-label="View the full Rise Lending website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/69d86ade93f130b2001ac23c.webp" alt="Full-page screenshot of the Rise Lending website" loading="lazy" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Mortgage</div>
+          <h2 class="work-name">Rise Lending</h2>
+          <p class="work-desc">Warm and editorial rather than salesy, guiding first-time buyers toward a quote one step at a time.</p>
+          <div class="work-loc">Mortgage Lender</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="pro">
+        <button type="button" class="work-shot" data-name="HD Processing" data-meta="Merchant Services · Lafayette, LA" aria-label="View the full HD Processing website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/69d86adea4e6aa34cb687350.webp" alt="Full-page screenshot of the HD Processing website" loading="lazy" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Merchant Services</div>
+          <h2 class="work-name">HD Processing</h2>
+          <p class="work-desc">Leads with the money a business is losing on card fees, then makes the case for a local processor.</p>
+          <div class="work-loc">Lafayette, LA</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="church">
+        <button type="button" class="work-shot" data-name="Prayer Culture Church" data-meta="Church · Lake Charles, LA" aria-label="View the full Prayer Culture Church website">
+          <span class="work-hint"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="hint-hover">Hover to scroll</span><span class="hint-touch">Tap to view</span></span>
+          <img src="https://assets.cdn.filesafe.space/rqfDKEvso1ofKq2wgy5d/media/69d86adea4e6aa34cb68734e.webp" alt="Full-page screenshot of the Prayer Culture Church website" loading="lazy" decoding="async" />
+        </button>
+        <div class="work-body">
+          <div class="work-ind">Church</div>
+          <h2 class="work-name">Prayer Culture Church</h2>
+          <p class="work-desc">Service times, location and Plan Your Visit up top, so a first-time guest knows exactly what to do.</p>
+          <div class="work-loc">Lake Charles, LA</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="std-section">
+  <div class="std-inner">
+    <div class="page-eyebrow">The Standard</div>
+    <h2 class="std-title">What Every Build Gets</h2>
+    <div class="std-grid">
+      <div class="std-item"><h3>Built From Scratch</h3><p>No templates and no page builders. Your logo, your colors, your photos, your services and your service area.</p></div>
+      <div class="std-item"><h3>Phone First</h3><p>Most of your customers find you on a phone, so that's where we design first. Tap to call is never more than a thumb away.</p></div>
+      <div class="std-item"><h3>One Clear Next Step</h3><p>Every page has one job: get the visitor to call, book, or fill out a form.</p></div>
+      <div class="std-item"><h3>Made To Be Found</h3><p>Service and service-area pages structured so Google knows what you do and where you do it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-inner">
+    <div class="cta-left"><h2>Want Yours<br>Up Here Next?</h2></div>
+    <div class="cta-right">
+      <p>Tell us about your business and we'll show you what your site could look like. Most sites go live in 7–14 business days.</p>
+      <a href="/book.html" class="btn-cream">Multiply My Business</a>
+      <div class="cta-sub">No pitch. No pressure. Just answers.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbName">
+  <div class="lb-bar">
+    <div><div class="lb-name" id="lbName"></div><div class="lb-meta" id="lbMeta"></div></div>
+    <button type="button" class="lb-close" id="lbClose">Close ✕</button>
+  </div>
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt="" /></div>
+</div>
+
+<div id="global-footer"></div>
+<script src="/global-header.js"></script>
+<script src="/global-footer.js"></script>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
+
+  // Filters
+  var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+    });
+  });
+
+  // Lightbox: the full page, scrollable
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbScroll = document.getElementById('lbScroll');
+  var lbClose = document.getElementById('lbClose');
+  var opener = null;
+
+  function open(btn) {
+    opener = btn;
+    var img = btn.querySelector('img');
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    document.getElementById('lbName').innerHTML = btn.getAttribute('data-name');
+    document.getElementById('lbMeta').innerHTML = btn.getAttribute('data-meta');
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbScroll.scrollTop = 0;
+    lbClose.focus();
+  }
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if (opener) opener.focus();
+  }
+  document.querySelectorAll('.work-shot').forEach(function (btn) {
+    btn.addEventListener('click', function () { open(btn); });
+  });
+  lbClose.addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbScroll) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); }
+  });
+
+  // Touch has no hover, so play each card's scroll once as it comes into view.
+  if (!window.matchMedia('(hover: hover)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('playing');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+})();
+</script>
+<script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_81e4d8a3b41a45499c1172492b86f100"></script>
+<script
+  src="https://widgets.leadconnectorhq.com/loader.js"
+  data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+  data-widget-id="69bda79afa352c8b0ca67fa5">
+</script>
+</body>
+</html>

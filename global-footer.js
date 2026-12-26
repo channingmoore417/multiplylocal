@@ -18,6 +18,7 @@
           '<li><a href="/index.html#benefits">Lead Automations</a></li>' +
         '</ul></div>' +
         '<div class="f-col"><h4>Company</h4><ul>' +
+          '<li><a href="/our-work.html">Our Work</a></li>' +
           '<li><a href="/pricing.html">Pricing</a></li>' +
           '<li><a href="/index.html#how-it-works">How It Works</a></li>' +
           '<li><a href="/blog.html">Blog</a></li>' +
